@@ -1,0 +1,15 @@
+# docker-compose.test.yml
+# Test mode: isolated test database, separate volume.
+# Usage: docker compose -f docker-compose.yml -f docker-compose.test.yml up
+# Cleanup: docker compose -f docker-compose.yml -f docker-compose.test.yml down -v
+# Overrides server DB_PATH to /app/data/test.db so E2E tests use an isolated database
+
+services:
+  server:
+    environment:
+      DB_PATH: /app/data/test.db
+    volumes:
+      - test-db:/app/data
+
+volumes:
+  test-db:

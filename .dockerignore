@@ -1,0 +1,34 @@
+# Dependencies — never send to Docker daemon
+node_modules
+**/node_modules
+
+# Secrets and local config
+.env
+**/.env
+
+# SQLite databases (local dev only)
+*.db
+*.db-shm
+*.db-wal
+
+# Tests and test output
+*.test.*
+**/*.test.*
+e2e/
+!e2e/package.json
+test-results/
+
+# BMad tooling
+_bmad*
+.claude/
+
+# Build outputs (built inside Docker, not outside)
+web/dist
+server/dist
+shared/dist
+
+# VCS and metadata
+.git
+README.md
+LICENSE
+docs/
